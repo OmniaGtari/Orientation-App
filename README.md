@@ -1,7 +1,7 @@
 # Tunisian Opportunity Orientation Platform
 
 Mini-project — Software Design and Architecture (HIDE), Dr. Rihab Bouslama and Dr. Chaima Chaieb.
-Team of 7 · Waterfall · Java 25 / Spring Boot 3.5.16 · **Deadline: Tue 8 Dec 2026 (we submit Mon 7 Dec evening) · Presentation: Wed 9 Dec 14:30**
+Team of 7 · Waterfall · Java 25 / Spring Boot 4.2.0 · **Deadline: Tue 8 Dec 2026 (we submit Mon 7 Dec evening) · Presentation: Wed 9 Dec 14:30**
 
 Students enter a profile and bac grades; the platform computes the national **Score FG** and recommends only the
 universities, trainings and scholarships they are eligible for, ranked by fit, with the reasons shown.

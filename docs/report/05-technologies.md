@@ -3,7 +3,7 @@
 | Concern | Choice | Justification |
 |---|---|---|
 | Language | Java 25 (LTS) | Strong typing; classes/interfaces/inheritance map directly to the UML |
-| Framework | Spring Boot 3.5.16 (Web MVC) | Standard layered structure, embedded server, fast setup |
+| Framework | Spring Boot 4.2.0 (Web MVC) | Standard layered structure, embedded server, fast setup |
 | Persistence | Spring Data JPA + Hibernate | Maps class-diagram entities to tables, incl. Opportunity inheritance |
 | Database | H2 (file mode), PostgreSQL possible | No installation, same relational model |
 | UI | Thymeleaf + Bootstrap | Server-side pages integrated with Spring MVC |
