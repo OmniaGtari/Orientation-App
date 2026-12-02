@@ -26,4 +26,11 @@ class ScoreFGCalculatorTest {
         List<FormulaCoefficient> coefs = List.of(new FormulaCoefficient(s, new Subject("A", "A"), BigDecimal.ONE, 2026));
         assertThrows(IllegalArgumentException.class, () -> ScoreFGCalculator.compute(coefs, Map.of()));
     }
+
+    @Test
+    void noCoefficientsIsRejected() {
+        // A section with no formula must not give a score of 0.
+        assertThrows(IllegalArgumentException.class,
+            () -> ScoreFGCalculator.compute(List.of(), Map.of("MG", new BigDecimal("15"))));
+    }
 }

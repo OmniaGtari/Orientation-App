@@ -1,0 +1,82 @@
+@startuml SD2-compute-score-fg
+' SD2 - Compute Score FG (referenced from SD0, Phase 2). FR-3.1, FR-3.2. Owner: M4.
+' Names match the code in src/main/java/tn/hide/orientation/{profiles,scoring}.
+' ProfileController does not exist yet (M3); rename here if M3 picks another name.
+
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #87CEFA
+skinparam ActorBackgroundColor #87CEFA
+skinparam BoundaryBackgroundColor #87CEFA
+skinparam ControlBackgroundColor #87CEFA
+skinparam EntityBackgroundColor #87CEFA
+skinparam DatabaseBackgroundColor #87CEFA
+autonumber "<b>0"
+
+title SD2 - Compute Score FG (FR-3.1, FR-3.2) - Owner: Member 4 (Wajdi Ben Fraj)
+
+actor Student
+boundary "Web UI\n(Thymeleaf pages)" as UI
+control "ProfileController" as PC
+control "ProfileService" as PS
+control "ScoreFGCalculator" as SC
+participant "BacSectionRepository" as BSR <<repository>>
+participant "ReferenceDataRepository" as RDR <<repository>>
+entity "StudentProfile" as SP
+database "Database" as DB
+
+Student -> UI : enterGrades(sectionCode, grades)
+UI -> PC : submitGrades(sectionCode, grades)
+activate PC
+PC -> PS : saveGrades(studentId, sectionCode, grades)
+activate PS
+
+PS -> BSR : findByCode(sectionCode)
+BSR -> DB : SELECT bac_section
+DB --> BSR : row
+BSR --> PS : BacSection
+PS -> SP : setBacSection(section), store grades
+
+PS -> SC : computeScoreFG(section, grades, year)
+activate SC
+note right of SC : ScoreCalculator interface\n(contract #1)
+SC -> RDR : getCoefficients(section, year)
+RDR -> DB : SELECT formula_coefficient
+DB --> RDR : rows
+RDR --> SC : List<FormulaCoefficient>
+
+opt list is empty (no formula for this section/year)
+  SC --> PS : IllegalArgumentException("No coefficients ...")
+  PS --> PC : error
+  PC --> UI : "Formule indisponible pour cette section"
+end
+
+loop for each FormulaCoefficient
+  alt grade missing for this subject
+    SC --> PS : IllegalArgumentException("Missing grade for ...")
+    PS --> PC : error
+    PC --> UI : "Please enter all grades"
+  else grade present
+    SC -> SC : total += coefficient x grade
+  end
+end
+
+SC --> PS : scoreFG (3 decimals)
+deactivate SC
+PS -> SP : setScoreFG(scoreFG)
+SP -> DB : UPDATE student_profile (on commit)
+PS --> PC : scoreFG
+deactivate PS
+
+opt Show calculation details (FR-3.2)
+  PC -> SC : explainScoreFG(section, grades, year)
+  SC --> PC : ScoreBreakdown
+end
+
+PC --> UI : score model
+deactivate PC
+UI --> Student : Score FG + "4x14 + 2x16 + 1.5x13 + ... = 139.5"
+
+note across : Coefficients are data (NFR-6): loaded from seed/coefficients.csv by ReferenceDataLoader,\nedited by the admin in UC11 (ReferenceDataService.save)
+
+@enduml

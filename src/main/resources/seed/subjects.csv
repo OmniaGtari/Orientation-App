@@ -1,1 +1,18 @@
 code,name
+MG,Moyenne générale
+A,Arabe
+PH,Philosophie
+HG,Histoire-Géographie
+F,Français
+ANG,Anglais
+M,Mathématiques
+SP,Sciences physiques
+SVT,Sciences de la vie et de la terre
+EC,Économie
+GE,Gestion
+TE,Technologie
+ALGO,Algorithmique
+STI,Systèmes et technologies de l'informatique
+SB,Sciences biologiques
+SPORT_SP,Spécialité sport
+EP,Éducation physique
