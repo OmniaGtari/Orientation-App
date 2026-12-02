@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Runs automatically on first start (README). Demo accounts only for now.
- * TODO(M4): load REAL bac sections, subjects and coefficients from src/main/resources/seed/*.csv
+ * Bac sections, subjects and coefficients (M4): see ReferenceDataLoader.
  * TODO(M5): load ~10 REAL opportunities with their actual criteria.
  * Do NOT invent formulas from memory (guideline section 11).
  */
