@@ -1,4 +1,4 @@
-package tn.hide.orientation.profiles;
+ package tn.hide.orientation.profiles;
 
 import tn.hide.orientation.accounts.Student;
 import tn.hide.orientation.accounts.UserRepository;
@@ -40,4 +40,38 @@ public class ProfileService implements ProfileProvider {
         p.setScoreFG(calculator.computeScoreFG(p.getBacSection(), grades, year));
         return p.getScoreFG();
     }
-}
+
+    @Transactional(readOnly = true)
+    public Long studentIdByEmail(String email) {
+        return users.findByEmail(email).orElseThrow().getId();
+    }
+
+    @Transactional(readOnly = true)
+    public ProfileForm getForm(Long studentId) {
+        StudentProfile p = student(studentId).getProfile();
+        ProfileForm f = new ProfileForm();
+        f.setFirstName(p.getFirstName());
+        f.setLastName(p.getLastName());
+        f.setDateOfBirth(p.getDateOfBirth());
+        f.setGovernorate(p.getGovernorate());
+        f.setNationality(p.getNationality());
+        f.setTargetLevel(p.getTargetLevel());
+        f.setBacAverage(p.getBacAverage());
+        f.setMobility(p.isMobility());
+        return f;
+    }
+
+    /** Sequence "Create/edit profile": updateProfile -> profile updated (FR-2.1, FR-2.4). */
+    @Transactional
+    public void updateProfile(Long studentId, ProfileForm f) {
+        StudentProfile p = student(studentId).getProfile();
+        p.setFirstName(f.getFirstName());
+        p.setLastName(f.getLastName());
+        p.setDateOfBirth(f.getDateOfBirth());
+        p.setGovernorate(f.getGovernorate());
+        p.setNationality(f.getNationality());
+        p.setTargetLevel(f.getTargetLevel());
+        p.setBacAverage(f.getBacAverage());
+        p.setMobility(f.isMobility());
+    }
+} 
