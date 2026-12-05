@@ -6,6 +6,10 @@
 <main class="container py-4" style="max-width:640px">
   <h2>Mon profil</h2>
   <a class="btn btn-outline-primary btn-sm mb-3" href="/profile/grades">Section du bac et notes (Score FG)</a>
+    <div th:if="${scoreFG != null}" class="alert alert-info">
+    Votre Score FG : <strong th:text="${scoreFG}"></strong>
+    (<a href="/profile/grades">voir le détail du calcul</a>)
+  </div>
   <div th:if="${param.saved}" class="alert alert-success">Profil enregistré.</div>
   <div th:if="${!missing.isEmpty()}" class="alert alert-warning">
     Champs manquants : <span th:text="${#strings.listJoin(missing, ', ')}"></span>

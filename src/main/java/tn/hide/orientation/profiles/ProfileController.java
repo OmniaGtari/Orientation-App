@@ -33,6 +33,7 @@ public class ProfileController {
         model.addAttribute("levels", Level.values());
         model.addAttribute("levelLabels", LEVEL_LABELS);
         model.addAttribute("averageLocked", profiles.averageComesFromGrades(id));
+                model.addAttribute("scoreFG", profiles.snapshotOf(id).getScoreFG());
     }
 
     @GetMapping("/profile")
